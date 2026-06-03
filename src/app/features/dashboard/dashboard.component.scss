@@ -1,0 +1,229 @@
+.stat-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: transform 0.2s, border-color 0.2s;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba(99, 102, 241, 0.3);
+  }
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: #fff;
+
+  &.bg-indigo { background: linear-gradient(135deg, #6366f1, #818cf8); }
+  &.bg-amber { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+  &.bg-cyan { background: linear-gradient(135deg, #06b6d4, #22d3ee); }
+  &.bg-green { background: linear-gradient(135deg, #10b981, #34d399); }
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.panel {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.panel-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.panel-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.panel-link {
+  color: #818cf8;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+
+  &:hover { color: #a5b4fc; }
+}
+
+.panel-body {
+  padding: 1.5rem;
+}
+
+.room-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 1.25rem;
+  transition: all 0.2s;
+
+  &:hover {
+    border-color: rgba(99, 102, 241, 0.3);
+    background: rgba(99, 102, 241, 0.05);
+  }
+}
+
+.room-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(99, 102, 241, 0.15);
+  color: #818cf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+}
+
+.room-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  margin-bottom: 0.5rem;
+}
+
+.room-metrics {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin-bottom: 0.5rem;
+
+  i { margin-right: 0.25rem; }
+}
+
+.room-devices {
+  color: #64748b;
+  font-size: 0.75rem;
+}
+
+.device-quick-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 1rem;
+  transition: all 0.2s;
+
+  &.active {
+    border-color: rgba(99, 102, 241, 0.4);
+    background: rgba(99, 102, 241, 0.08);
+  }
+
+  .form-check-input {
+    cursor: pointer;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+
+    &:checked {
+      background-color: #6366f1;
+      border-color: #6366f1;
+    }
+  }
+}
+
+.device-icon-sm {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: #fff;
+
+  &.light { background: #f59e0b; }
+  &.thermostat { background: #ef4444; }
+  &.plug { background: #10b981; }
+}
+
+.device-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.device-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #818cf8;
+}
+
+.energy-gauge {
+  padding: 1.5rem;
+}
+
+.energy-value {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #f1f5f9;
+  line-height: 1;
+}
+
+.energy-unit {
+  font-size: 1rem;
+  color: #64748b;
+  margin-top: 0.25rem;
+}
+
+.energy-meta {
+  font-size: 0.875rem;
+  color: #e2e8f0;
+}
+
+.alert-item {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+
+  &.unread {
+    background: rgba(99, 102, 241, 0.05);
+  }
+
+  &:last-of-type { border-bottom: none; }
+}
+
+.alert-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  &.info { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+  &.warning { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+  &.critical { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+}
+
+.alert-title {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #e2e8f0;
+}

@@ -1,0 +1,128 @@
+.page-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.page-subtitle {
+  font-size: 0.9rem;
+}
+
+.filters .form-control,
+.filters .form-select,
+.filters .input-group-text {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+
+  &:focus {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(99, 102, 241, 0.5);
+    color: #e2e8f0;
+    box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.15);
+  }
+}
+
+.filters .input-group-text {
+  color: #64748b;
+}
+
+.filters .form-select option {
+  background: #1a1d29;
+}
+
+.device-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: all 0.2s;
+  height: 100%;
+
+  &:hover {
+    border-color: rgba(99, 102, 241, 0.3);
+    transform: translateY(-2px);
+  }
+
+  &.offline {
+    opacity: 0.6;
+  }
+
+  .form-check-input {
+    cursor: pointer;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+
+    &:checked {
+      background-color: #6366f1;
+      border-color: #6366f1;
+    }
+  }
+
+  .form-check-label {
+    color: #94a3b8;
+  }
+}
+
+.device-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: #fff;
+
+  &.light { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+  &.thermostat { background: linear-gradient(135deg, #ef4444, #f87171); }
+  &.camera { background: linear-gradient(135deg, #6366f1, #818cf8); }
+  &.lock { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
+  &.sensor { background: linear-gradient(135deg, #06b6d4, #22d3ee); }
+  &.plug { background: linear-gradient(135deg, #10b981, #34d399); }
+  &.blinds { background: linear-gradient(135deg, #64748b, #94a3b8); }
+}
+
+.status-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.25rem 0.625rem;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+
+  &.online { background: rgba(34, 197, 94, 0.15); color: #4ade80; }
+  &.offline { background: rgba(100, 116, 139, 0.15); color: #94a3b8; }
+  &.warning { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+}
+
+.device-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #f1f5f9;
+  margin-bottom: 0.25rem;
+}
+
+.device-room {
+  font-size: 0.8rem;
+}
+
+.device-reading {
+  .reading-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #818cf8;
+  }
+
+  .reading-unit {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-left: 0.25rem;
+  }
+}
+
+.empty-state {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+}

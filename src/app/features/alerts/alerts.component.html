@@ -1,0 +1,83 @@
+<div class="alerts-page">
+  <div class="page-header d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <div>
+      <h2 class="page-title">Сповіщення</h2>
+      <p class="page-subtitle text-secondary mb-0">Події та попередження системи</p>
+    </div>
+    <button type="button" class="btn btn-outline-light btn-sm" (click)="smartHome.markAllAlertsRead()">
+      <i class="bi bi-check2-all me-1"></i> Прочитати всі
+    </button>
+  </div>
+
+  <div class="filters panel mb-4">
+    <div class="panel-body">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label class="form-label small text-secondary">Рівень</label>
+          <select
+            class="form-select"
+            [value]="filterSeverity()"
+            (change)="filterSeverity.set($any($event.target).value)"
+          >
+            <option value="all">Усі рівні</option>
+            <option value="info">Інформація</option>
+            <option value="warning">Попередження</option>
+            <option value="critical">Критичне</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <div class="form-check form-switch mt-4">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              id="unreadOnly"
+              [checked]="showUnreadOnly()"
+              (change)="showUnreadOnly.set($any($event.target).checked)"
+            />
+            <label class="form-check-label" for="unreadOnly">Лише непрочитані</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alerts-list">
+    @for (alert of alerts(); track alert.id) {
+      <div class="alert-card" [class.unread]="!alert.read" [class]="alert.severity">
+        <div class="alert-card-icon">
+          <i class="bi"
+             [class.bi-info-circle]="alert.severity === 'info'"
+             [class.bi-exclamation-triangle]="alert.severity === 'warning'"
+             [class.bi-x-octagon]="alert.severity === 'critical'"></i>
+        </div>
+        <div class="flex-grow-1">
+          <div class="d-flex align-items-center gap-2 mb-1">
+            <h4 class="alert-card-title mb-0">{{ alert.title }}</h4>
+            <span class="severity-tag" [class]="alert.severity">{{ severityLabel(alert.severity) }}</span>
+          </div>
+          <p class="alert-card-message mb-2">{{ alert.message }}</p>
+          <div class="alert-card-meta">
+            @if (alert.roomName) {
+              <span><i class="bi bi-geo-alt me-1"></i>{{ alert.roomName }}</span>
+            }
+            <span><i class="bi bi-clock me-1"></i>{{ alert.timestamp | date:'dd.MM.yyyy HH:mm' }}</span>
+          </div>
+        </div>
+        @if (!alert.read) {
+          <button
+            type="button"
+            class="btn btn-sm btn-mark-read"
+            (click)="smartHome.markAlertRead(alert.id)"
+          >
+            <i class="bi bi-check2"></i>
+          </button>
+        }
+      </div>
+    } @empty {
+      <div class="empty-state panel text-center py-5">
+        <i class="bi bi-bell-slash fs-1 text-secondary mb-3 d-block"></i>
+        <p class="text-secondary mb-0">Немає сповіщень</p>
+      </div>
+    }
+  </div>
+</div>

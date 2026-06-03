@@ -1,0 +1,123 @@
+<div class="energy-page">
+  <div class="page-header mb-4">
+    <h2 class="page-title">Енергоспоживання</h2>
+    <p class="page-subtitle text-secondary mb-0">Моніторинг та аналітика електроенергії</p>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+      <div class="energy-stat">
+        <div class="energy-stat-icon live"><i class="bi bi-lightning-charge-fill"></i></div>
+        <div>
+          <div class="energy-stat-value">{{ energy().currentKw }} kW</div>
+          <div class="energy-stat-label">Зараз</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <div class="energy-stat">
+        <div class="energy-stat-icon today"><i class="bi bi-sun"></i></div>
+        <div>
+          <div class="energy-stat-value">{{ energy().todayKwh }} kWh</div>
+          <div class="energy-stat-label">Сьогодні</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <div class="energy-stat">
+        <div class="energy-stat-icon month"><i class="bi bi-calendar3"></i></div>
+        <div>
+          <div class="energy-stat-value">{{ energy().monthKwh }} kWh</div>
+          <div class="energy-stat-label">Цього місяця</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <div class="energy-stat">
+        <div class="energy-stat-icon cost"><i class="bi bi-currency-exchange"></i></div>
+        <div>
+          <div class="energy-stat-value">{{ energy().costToday }} ₴</div>
+          <div class="energy-stat-label">Вартість сьогодні</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <h3 class="panel-title mb-0">Погодинне споживання</h3>
+    </div>
+    <div class="panel-body">
+      <div class="chart-container">
+        <div class="chart-bars">
+          @for (point of energy().hourlyUsage; track point.hour) {
+            <div class="chart-bar-wrapper" [title]="point.hour + ':00 — ' + point.kwh + ' kWh'">
+              <div class="chart-bar" [style.height.%]="barHeight(point.kwh)">
+                <span class="chart-tooltip">{{ point.kwh }}</span>
+              </div>
+              <span class="chart-label">{{ point.hour }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 mt-1">
+    <div class="col-md-6">
+      <div class="panel">
+        <div class="panel-header">
+          <h3 class="panel-title mb-0">Топ споживачів</h3>
+        </div>
+        <div class="panel-body">
+          @for (item of [
+            { name: 'Клімат-контроль', pct: 35, color: '#ef4444' },
+            { name: 'Освітлення', pct: 25, color: '#f59e0b' },
+            { name: 'Кухня', pct: 20, color: '#10b981' },
+            { name: 'Інше', pct: 20, color: '#6366f1' }
+          ]; track item.name) {
+            <div class="consumer-row mb-3">
+              <div class="d-flex justify-content-between mb-1">
+                <span class="consumer-name">{{ item.name }}</span>
+                <span class="consumer-pct">{{ item.pct }}%</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" [style.width.%]="item.pct" [style.background]="item.color"></div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="panel">
+        <div class="panel-header">
+          <h3 class="panel-title mb-0">Поради</h3>
+        </div>
+        <div class="panel-body">
+          <div class="tip-item d-flex gap-3 mb-3">
+            <div class="tip-icon"><i class="bi bi-lightbulb"></i></div>
+            <div>
+              <div class="tip-title">Зменшіть освітлення</div>
+              <small class="text-secondary">Яскравість на 20% нижче — економія до 5%</small>
+            </div>
+          </div>
+          <div class="tip-item d-flex gap-3 mb-3">
+            <div class="tip-icon"><i class="bi bi-thermometer-half"></i></div>
+            <div>
+              <div class="tip-title">Оптимальна температура</div>
+              <small class="text-secondary">22°C у вітальні — найефективніший режим</small>
+            </div>
+          </div>
+          <div class="tip-item d-flex gap-3">
+            <div class="tip-icon"><i class="bi bi-moon-stars"></i></div>
+            <div>
+              <div class="tip-title">Нічний режим</div>
+              <small class="text-secondary">Автовимкнення о 23:00 зекономить ~12 kWh/міс</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

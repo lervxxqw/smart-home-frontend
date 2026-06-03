@@ -1,0 +1,168 @@
+.page-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.room-list-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: transparent;
+  color: #e2e8f0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04) !important;
+  transition: background 0.2s;
+  cursor: pointer;
+
+  &:hover { background: rgba(255, 255, 255, 0.03); }
+
+  &.active {
+    background: rgba(99, 102, 241, 0.1);
+    border-left: 3px solid #6366f1;
+  }
+
+  &:last-child { border-bottom: none !important; }
+}
+
+.room-list-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(99, 102, 241, 0.15);
+  color: #818cf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.room-list-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.room-list-climate {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.room-detail-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.climate-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-radius: 12px;
+
+  i { font-size: 1.5rem; }
+
+  &.temperature {
+    background: rgba(239, 68, 68, 0.1);
+    i { color: #f87171; }
+  }
+
+  &.humidity {
+    background: rgba(6, 182, 212, 0.1);
+    i { color: #22d3ee; }
+  }
+}
+
+.climate-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.climate-label {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.section-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.mini-device-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 0.875rem;
+}
+
+.mini-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 0.9rem;
+
+  &.light { background: #f59e0b; }
+  &.thermostat { background: #ef4444; }
+  &.camera { background: #6366f1; }
+  &.lock { background: #8b5cf6; }
+  &.sensor { background: #06b6d4; }
+  &.plug { background: #10b981; }
+  &.blinds { background: #64748b; }
+}
+
+.mini-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #e2e8f0;
+}
+
+.mini-status {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #64748b;
+
+  &.on {
+    background: #22c55e;
+    box-shadow: 0 0 6px rgba(34, 197, 94, 0.5);
+  }
+}
+
+.empty-select {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+}
+
+.panel {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.panel-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.panel-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.panel-body {
+  padding: 1.5rem;
+}

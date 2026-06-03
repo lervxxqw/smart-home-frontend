@@ -1,0 +1,126 @@
+.page-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.filters .form-select {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+
+  &:focus {
+    border-color: rgba(99, 102, 241, 0.5);
+    box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.15);
+  }
+
+  option { background: #1a1d29; }
+}
+
+.form-check-label {
+  color: #94a3b8;
+}
+
+.form-check-input {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+
+  &:checked {
+    background-color: #6366f1;
+    border-color: #6366f1;
+  }
+}
+
+.panel {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+}
+
+.panel-body {
+  padding: 1.5rem;
+}
+
+.alert-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  margin-bottom: 0.75rem;
+  transition: all 0.2s;
+
+  &.unread {
+    border-left: 3px solid #6366f1;
+    background: rgba(99, 102, 241, 0.05);
+  }
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+}
+
+.alert-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+
+  .info & { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+  .warning & { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+  .critical & { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+}
+
+.alert-card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.severity-tag {
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 12px;
+  text-transform: uppercase;
+
+  &.info { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+  &.warning { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+  &.critical { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+}
+
+.alert-card-message {
+  font-size: 0.875rem;
+  color: #94a3b8;
+}
+
+.alert-card-meta {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.btn-mark-read {
+  background: rgba(99, 102, 241, 0.15);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  color: #818cf8;
+  flex-shrink: 0;
+
+  &:hover {
+    background: rgba(99, 102, 241, 0.25);
+    color: #a5b4fc;
+  }
+}
+
+.empty-state {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+}

@@ -1,0 +1,166 @@
+<div class="dashboard">
+  <div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+      <div class="stat-card">
+        <div class="stat-icon bg-indigo">
+          <i class="bi bi-cpu"></i>
+        </div>
+        <div>
+          <div class="stat-value">{{ stats().onlineDevices }}/{{ stats().totalDevices }}</div>
+          <div class="stat-label">Пристрої онлайн</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <div class="stat-card">
+        <div class="stat-icon bg-amber">
+          <i class="bi bi-thermometer-half"></i>
+        </div>
+        <div>
+          <div class="stat-value">{{ stats().avgTemperature }}°C</div>
+          <div class="stat-label">Середня температура</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <div class="stat-card">
+        <div class="stat-icon bg-cyan">
+          <i class="bi bi-droplet"></i>
+        </div>
+        <div>
+          <div class="stat-value">{{ stats().avgHumidity }}%</div>
+          <div class="stat-label">Середня вологість</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <div class="stat-card">
+        <div class="stat-icon bg-green">
+          <i class="bi bi-lightning-charge"></i>
+        </div>
+        <div>
+          <div class="stat-value">{{ stats().energyTodayKwh }} kWh</div>
+          <div class="stat-label">Енергія сьогодні</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="panel mb-4">
+        <div class="panel-header d-flex justify-content-between align-items-center">
+          <h3 class="panel-title mb-0">Кімнати</h3>
+          <a routerLink="/rooms" class="panel-link">Детальніше →</a>
+        </div>
+        <div class="panel-body">
+          <div class="row g-3">
+            @for (room of rooms(); track room.id) {
+              <div class="col-sm-6 col-md-4">
+                <div class="room-card">
+                  <div class="room-icon">
+                    <i class="bi {{ room.icon }}"></i>
+                  </div>
+                  <h4 class="room-name">{{ room.name }}</h4>
+                  <div class="room-metrics">
+                    <span><i class="bi bi-thermometer-half"></i> {{ room.temperature }}°C</span>
+                    <span><i class="bi bi-droplet"></i> {{ room.humidity }}%</span>
+                  </div>
+                  <small class="room-devices">{{ room.deviceCount }} пристроїв</small>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header d-flex justify-content-between align-items-center">
+          <h3 class="panel-title mb-0">Швидке керування</h3>
+          <a routerLink="/devices" class="panel-link">Усі пристрої →</a>
+        </div>
+        <div class="panel-body">
+          <div class="row g-3">
+            @for (device of quickDevices(); track device.id) {
+              <div class="col-sm-6 col-md-4">
+                <div class="device-quick-card" [class.active]="device.isOn">
+                  <div class="d-flex align-items-start justify-content-between">
+                    <div class="device-icon-sm" [class]="device.type">
+                      <i class="bi {{ getDeviceIcon(device.type) }}"></i>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        role="switch"
+                        [checked]="device.isOn"
+                        (change)="smartHome.toggleDevice(device.id)"
+                        #toggle
+                      />
+                    </div>
+                  </div>
+                  <h5 class="device-name mt-3 mb-1">{{ device.name }}</h5>
+                  <small class="text-secondary">{{ device.roomName }}</small>
+                  @if (device.value !== undefined) {
+                    <div class="device-value mt-2">{{ device.value }}{{ device.unit }}</div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="panel mb-4">
+        <div class="panel-header">
+          <h3 class="panel-title mb-0">Енергія зараз</h3>
+        </div>
+        <div class="panel-body text-center">
+          <div class="energy-gauge">
+            <div class="energy-value">{{ energy().currentKw }}</div>
+            <div class="energy-unit">kW</div>
+          </div>
+          <div class="energy-meta mt-3">
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-secondary">Сьогодні</span>
+              <span>{{ energy().todayKwh }} kWh</span>
+            </div>
+            <div class="d-flex justify-content-between">
+              <span class="text-secondary">Вартість</span>
+              <span>{{ energy().costToday }} ₴</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header d-flex justify-content-between align-items-center">
+          <h3 class="panel-title mb-0">Останні сповіщення</h3>
+          @if (stats().activeAlerts > 0) {
+            <span class="badge bg-danger rounded-pill">{{ stats().activeAlerts }}</span>
+          }
+        </div>
+        <div class="panel-body p-0">
+          @for (alert of alerts().slice(0, 4); track alert.id) {
+            <div class="alert-item" [class.unread]="!alert.read">
+              <div class="alert-icon" [class]="alert.severity">
+                <i class="bi" [class.bi-info-circle]="alert.severity === 'info'"
+                   [class.bi-exclamation-triangle]="alert.severity === 'warning'"
+                   [class.bi-x-octagon]="alert.severity === 'critical'"></i>
+              </div>
+              <div class="flex-grow-1">
+                <div class="alert-title">{{ alert.title }}</div>
+                <small class="text-secondary">{{ alert.timestamp | date:'HH:mm' }}</small>
+              </div>
+            </div>
+          }
+          <div class="p-3 border-top border-secondary border-opacity-25">
+            <a routerLink="/alerts" class="panel-link">Усі сповіщення →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

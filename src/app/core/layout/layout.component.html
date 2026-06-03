@@ -1,0 +1,66 @@
+<div class="layout d-flex min-vh-100">
+  <aside class="sidebar d-flex flex-column">
+    <div class="sidebar-brand px-4 py-4">
+      <div class="brand-icon">
+        <i class="bi bi-house-heart"></i>
+      </div>
+      <div>
+        <h1 class="brand-title mb-0">SmartHome</h1>
+        <small class="brand-subtitle">Моніторинг</small>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav flex-grow-1 px-3">
+      @for (item of navItems; track item.path) {
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="active"
+          class="nav-link-custom d-flex align-items-center gap-3 px-3 py-3 mb-1 rounded-3"
+        >
+          <i class="bi {{ item.icon }} fs-5"></i>
+          <span>{{ item.label }}</span>
+          @if (item.path === '/alerts' && unreadAlerts() > 0) {
+            <span class="badge rounded-pill ms-auto">{{ unreadAlerts() }}</span>
+          }
+        </a>
+      }
+    </nav>
+
+    <div class="sidebar-footer px-4 py-4">
+      <div class="status-card rounded-3 p-3">
+        <div class="d-flex align-items-center gap-2">
+          <span class="status-dot"></span>
+          <span class="small">Система онлайн</span>
+        </div>
+        <small class="text-secondary d-block mt-1">Mock API · v1.0</small>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content flex-grow-1">
+    <header class="topbar d-flex align-items-center justify-content-between px-4 py-3">
+      <div>
+        <h2 class="page-greeting mb-0">Вітаємо 👋</h2>
+        <small class="text-secondary">Огляд вашого розумного будинку</small>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-icon" type="button" aria-label="Пошук">
+          <i class="bi bi-search"></i>
+        </button>
+        <button class="btn btn-icon position-relative" type="button" aria-label="Сповіщення" routerLink="/alerts">
+          <i class="bi bi-bell"></i>
+          @if (unreadAlerts() > 0) {
+            <span class="notification-dot"></span>
+          }
+        </button>
+        <div class="avatar rounded-circle d-flex align-items-center justify-content-center">
+          <i class="bi bi-person"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="content-area px-4 pb-4">
+      <router-outlet />
+    </div>
+  </main>
+</div>

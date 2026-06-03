@@ -1,0 +1,105 @@
+<div class="devices-page">
+  <div class="page-header mb-4">
+    <h2 class="page-title">Пристрої</h2>
+    <p class="page-subtitle text-secondary mb-0">Керування та моніторинг усіх пристроїв</p>
+  </div>
+
+  <div class="filters panel mb-4">
+    <div class="panel-body">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label class="form-label small text-secondary">Пошук</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Назва або кімната..."
+              [value]="searchQuery()"
+              (input)="searchQuery.set($any($event.target).value)"
+            />
+          </div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label small text-secondary">Тип</label>
+          <select
+            class="form-select"
+            [value]="filterType()"
+            (change)="filterType.set($any($event.target).value)"
+          >
+            @for (opt of typeOptions; track opt.value) {
+              <option [value]="opt.value">{{ opt.label }}</option>
+            }
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label small text-secondary">Статус</label>
+          <select
+            class="form-select"
+            [value]="filterStatus()"
+            (change)="filterStatus.set($any($event.target).value)"
+          >
+            <option value="all">Усі статуси</option>
+            <option value="online">Онлайн</option>
+            <option value="offline">Офлайн</option>
+            <option value="warning">Попередження</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    @for (device of devices(); track device.id) {
+      <div class="col-md-6 col-xl-4">
+        <div class="device-card" [class.offline]="device.status === 'offline'">
+          <div class="d-flex align-items-start justify-content-between mb-3">
+            <div class="device-icon" [class]="device.type">
+              <i class="bi {{ getDeviceIcon(device.type) }}"></i>
+            </div>
+            <span class="status-badge" [class]="device.status">
+              {{ statusLabel(device.status) }}
+            </span>
+          </div>
+
+          <h4 class="device-title">{{ device.name }}</h4>
+          <p class="device-room text-secondary mb-3">
+            <i class="bi bi-geo-alt me-1"></i>{{ device.roomName }}
+          </p>
+
+          @if (device.value !== undefined) {
+            <div class="device-reading mb-3">
+              <span class="reading-value">{{ device.value }}</span>
+              <span class="reading-unit">{{ device.unit }}</span>
+            </div>
+          }
+
+          <div class="d-flex align-items-center justify-content-between pt-3 border-top border-secondary border-opacity-25">
+            <small class="text-secondary">
+              <i class="bi bi-clock me-1"></i>{{ device.lastUpdated | date:'HH:mm:ss' }}
+            </small>
+            @if (device.status !== 'offline') {
+              <div class="form-check form-switch mb-0">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  role="switch"
+                  [checked]="device.isOn"
+                  (change)="smartHome.toggleDevice(device.id)"
+                />
+                <label class="form-check-label small">{{ device.isOn ? 'Увімк.' : 'Вимк.' }}</label>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <div class="col-12">
+        <div class="empty-state panel text-center py-5">
+          <i class="bi bi-search fs-1 text-secondary mb-3 d-block"></i>
+          <p class="text-secondary mb-0">Пристрої не знайдено</p>
+        </div>
+      </div>
+    }
+  </div>
+</div>
